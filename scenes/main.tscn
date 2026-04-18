@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bv3moskqigqn7"]
+
+[ext_resource type="PackedScene" uid="uid://vcfanywk6n56" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://do4iw3n3qshq1" path="res://scenes/enemy.tscn" id="2_0wfyh"]
+
+[node name="Main" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(163, -20)
+
+[node name="Enemy" parent="." instance=ExtResource("2_0wfyh")]
+position = Vector2(59, -23)

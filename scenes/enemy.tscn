@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://do4iw3n3qshq1"]
+
+[ext_resource type="Texture2D" uid="uid://c7ga4kbiwyvgy" path="res://icons/enemy1.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://c17n1umejbxtk" path="res://scripts/enemy.gd" id="1_md0e3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md0e3"]
+radius = 5.833333
+height = 13.333332
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ra3w"]
+height = 22.0
+
+[node name="Enemy" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_md0e3")
+
+[node name="EnemyTrail" type="CPUParticles2D" parent="."]
+randomness = 0.05
+gravity = Vector2(0, 0)
+linear_accel_min = 12.07
+linear_accel_max = 68.97
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_7p1mj")
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="EnemyCollision" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 3)
+scale = Vector2(1.2, 1.2)
+shape = SubResource("CapsuleShape2D_md0e3")
+debug_color = Color(0.007146069, 0.22564664, 0.96754414, 0.41960785)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("CapsuleShape2D_4ra3w")
+debug_color = Color(0.69267046, 0.49541116, 0, 0.41960785)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
