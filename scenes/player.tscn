@@ -1,7 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://vcfanywk6n56"]
+[gd_scene load_steps=15 format=3 uid="uid://vcfanywk6n56"]
 
-[ext_resource type="Script" uid="uid://crb5qvwpcmda7" path="res://scripts/player.gd" id="1_lj6ng"]
+[ext_resource type="Script" uid="uid://crb5qvwpcmda7" path="res://scripts/player/player.gd" id="1_lj6ng"]
 [ext_resource type="Texture2D" uid="uid://bkc4qpkbja1p" path="res://icons/cool_cat_final2-sheet.png" id="2_lj6ng"]
+[ext_resource type="Script" uid="uid://c2dnyxqsw02nq" path="res://scripts/player/movement_state_machine.gd" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://bdwfd1mc1ti43" path="res://scripts/player/idle_state.gd" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://bxwtg6cnano30" path="res://scripts/player/walk_state.gd" id="5_qlg0r"]
+[ext_resource type="Script" uid="uid://st3lekvypqi1" path="res://scripts/player/knockback_state.gd" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hawhd"]
 atlas = ExtResource("2_lj6ng")
@@ -30,7 +34,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_hawhd")
 }],
 "loop": true,
-"name": &"standing",
+"name": &"idle",
 "speed": 0.0
 }, {
 "frames": [{
@@ -47,7 +51,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_h0xso")
 }],
 "loop": true,
-"name": &"walking",
+"name": &"walk",
 "speed": 7.0
 }]
 
@@ -60,13 +64,13 @@ radius = 6.0
 height = 20.0
 
 [node name="Player" type="CharacterBody2D"]
-collision_layer = 3
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_lj6ng")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_8ttcv")
-animation = &"walking"
+animation = &"walk"
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="."]
 position = Vector2(-1, 2.5)
@@ -74,6 +78,8 @@ shape = SubResource("CapsuleShape2D_lj6ng")
 
 [node name="PlayerHitbox" type="Area2D" parent="."]
 position = Vector2(-1, -1)
+collision_layer = 2
+collision_mask = 4
 
 [node name="HitboxShape" type="CollisionShape2D" parent="PlayerHitbox"]
 position = Vector2(0, 1)
@@ -82,3 +88,16 @@ debug_color = Color(1, 1, 0, 0.41960785)
 
 [node name="PlayerCamera" type="Camera2D" parent="."]
 zoom = Vector2(3.5, 3.5)
+
+[node name="MovementStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_qhqgy")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="MovementStateMachine"]
+script = ExtResource("4_dqkch")
+
+[node name="Walk" type="Node" parent="MovementStateMachine"]
+script = ExtResource("5_qlg0r")
+
+[node name="Knockback" type="Node" parent="MovementStateMachine"]
+script = ExtResource("6_tuyoq")

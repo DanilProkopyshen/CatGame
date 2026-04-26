@@ -1,5 +1,4 @@
 ## ABSTRACT CLASS
-
 class_name Entity
 extends CharacterBody2D
 
@@ -15,6 +14,8 @@ var knockback_power: float
 var friction: float
 var hp: int
 
+var animation_sprite: AnimatedSprite2D
+
 func take_damage():
 	pass
 
@@ -22,4 +23,7 @@ func die():
 	pass
 
 func attack():
+	pass
+
+func flip_direction(_direction: Vector2) -> void:
 	pass
